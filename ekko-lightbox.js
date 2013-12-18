@@ -26,6 +26,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
       onShown: function() {},
       onHide: function() {},
       onHidden: function() {},
+      checkIsImage: true,
       id: false
     }, options || {});
     this.$element = $(element);
@@ -99,7 +100,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
       return str.replace(/\s/g, '');
     },
     isImage: function(str) {
-      return str.match(/(^data:image\/.*,)|(\.(jp(e|g|eg)|gif|png|bmp|webp|svg)((\?|#).*)?$)/i);
+      return !this.checkIsImage || str.match(/(^data:image\/.*,)|(\.(jp(e|g|eg)|gif|png|bmp|webp|svg)((\?|#).*)?$)/i);
     },
     isSwf: function(str) {
       return str.match(/\.(swf)((\?|#).*)?$/i);
