@@ -100,7 +100,7 @@ EkkoLightbox.prototype = {
 		str.replace(/\s/g, '')
 
 	isImage: (str) ->
-		!checkIsImage || str.match(/(^data:image\/.*,)|(\.(jp(e|g|eg)|gif|png|bmp|webp|svg)((\?|#).*)?$)/i)
+		!this.checkIsImage || str.match(/(^data:image\/.*,)|(\.(jp(e|g|eg)|gif|png|bmp|webp|svg)((\?|#).*)?$)/i)
 
 	isSwf: (str) ->
 		str.match(/\.(swf)((\?|#).*)?$/i)
