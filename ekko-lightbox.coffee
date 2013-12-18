@@ -20,6 +20,7 @@ EkkoLightbox = ( element, options ) ->
 		onShown : ->
 		onHide : ->
 		onHidden : ->
+		checkIsImage : true
 		id : false
 	}, options || {})
 
@@ -99,7 +100,7 @@ EkkoLightbox.prototype = {
 		str.replace(/\s/g, '')
 
 	isImage: (str) ->
-		str.match(/(^data:image\/.*,)|(\.(jp(e|g|eg)|gif|png|bmp|webp|svg)((\?|#).*)?$)/i)
+		!checkIsImage || str.match(/(^data:image\/.*,)|(\.(jp(e|g|eg)|gif|png|bmp|webp|svg)((\?|#).*)?$)/i)
 
 	isSwf: (str) ->
 		str.match(/\.(swf)((\?|#).*)?$/i)
