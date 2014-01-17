@@ -13,6 +13,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
   EkkoLightbox = function(element, options) {
     var content, footer, header, video_id,
       _this = this;
+
     this.options = $.extend({
       gallery_parent_selector: '*:not(.row)',
       title: null,
@@ -35,15 +36,23 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
     footer = '<div class="modal-footer"' + (this.options.footer ? '' : ' style="display:none"') + '>' + this.options.footer + '</div>';
     $(document.body).append('<div id="' + this.modal_id + '" class="ekko-lightbox modal fade" tabindex="-1"><div class="modal-dialog"><div class="modal-content">' + header + '<div class="modal-body"><div class="ekko-lightbox-container"><div></div></div></div>' + footer + '</div></div></div>');
     this.modal = $('#' + this.modal_id);
+    this.modal_dialog = this.modal.find('.modal-dialog').first();
+    this.modal_content = this.modal.find('.modal-content').first();
     this.modal_body = this.modal.find('.modal-body').first();
     this.lightbox_container = this.modal_body.find('.ekko-lightbox-container').first();
     this.lightbox_body = this.lightbox_container.find('> div:first-child').first();
     this.modal_arrows = null;
+    this.border = {
+      top: parseFloat(this.modal_dialog.css('border-top-width'), 0) + parseFloat(this.modal_content.css('border-top-width'), 1) + parseFloat(this.modal_body.css('border-top-width'), 0),
+      right: parseFloat(this.modal_dialog.css('border-right-width'), 0) + parseFloat(this.modal_content.css('border-right-width'), 1) + parseFloat(this.modal_body.css('border-right-width'), 0),
+      bottom: parseFloat(this.modal_dialog.css('border-bottom-width'), 0) + parseFloat(this.modal_content.css('border-bottom-width'), 1) + parseFloat(this.modal_body.css('border-bottom-width'), 0),
+      left: parseFloat(this.modal_dialog.css('border-left-width'), 0) + parseFloat(this.modal_content.css('border-left-width'), 1) + parseFloat(this.modal_body.css('border-left-width'), 0)
+    };
     this.padding = {
-      left: parseFloat(this.modal_body.css('padding-left'), 10),
-      right: parseFloat(this.modal_body.css('padding-right'), 10),
-      bottom: parseFloat(this.modal_body.css('padding-bottom'), 10),
-      top: parseFloat(this.modal_body.css('padding-top'), 10)
+      top: parseFloat(this.modal_dialog.css('padding-top'), 30) + parseFloat(this.modal_content.css('padding-top'), 0) + parseFloat(this.modal_body.css('padding-top'), 20),
+      right: parseFloat(this.modal_dialog.css('padding-right'), 10) + parseFloat(this.modal_content.css('padding-right'), 0) + parseFloat(this.modal_body.css('padding-right'), 20),
+      bottom: parseFloat(this.modal_dialog.css('padding-bottom'), 30) + parseFloat(this.modal_content.css('padding-bottom'), 0) + parseFloat(this.modal_body.css('padding-bottom'), 20),
+      left: parseFloat(this.modal_dialog.css('padding-left'), 10) + parseFloat(this.modal_content.css('padding-left'), 0) + parseFloat(this.modal_body.css('padding-left'), 20)
     };
     if (!this.options.remote) {
       this.error('No remote target given');
@@ -114,6 +123,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
     },
     getYoutubeId: function(str) {
       var match;
+
       match = str.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/);
       if (match && match[2].length === 11) {
         return match[2];
@@ -140,6 +150,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
     },
     navigate_left: function() {
       var src;
+
       if (this.gallery_items.length === 1) {
         return;
       }
@@ -155,6 +166,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
     },
     navigate_right: function() {
       var next, src;
+
       if (this.gallery_items.length === 1) {
         return;
       }
@@ -177,11 +189,15 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
     },
     detectRemoteType: function(src, type) {
       var video_id;
+
       if (type === 'image' || this.isImage(src)) {
+        this.options.type = 'image';
         return this.preloadImage(src, true);
       } else if (type === 'youtube' || (video_id = this.getYoutubeId(src))) {
+        this.options.type = 'youtube';
         return this.showYoutubeVideo(video_id);
       } else if (type === 'vimeo' || (video_id = this.getVimeoId(src))) {
+        this.options.type = 'vimeo';
         return this.showVimeoVideo(video_id);
       } else {
         return this.error("Could not detect remote target type. Force the type using data-type=\"image|youtube|vimeo\"");
@@ -189,6 +205,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
     },
     updateTitleAndFooter: function() {
       var caption, footer, header, title;
+
       header = this.modal.find('.modal-dialog .modal-content .modal-header');
       footer = this.modal.find('.modal-dialog .modal-content .modal-footer');
       title = this.$element.data('title') || "";
@@ -210,9 +227,12 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
       return this;
     },
     showYoutubeVideo: function(id) {
-      var height, width;
+      var aspectRatio, height, width;
+
+      aspectRatio = 560 / 315;
       width = this.$element.data('width') || 560;
-      height = this.$element.data('height') || 315;
+      width = this.checkDimensions(width);
+      height = width / aspectRatio;
       this.resize(width);
       this.lightbox_body.html('<iframe width="' + width + '" height="' + height + '" src="//www.youtube.com/embed/' + id + '?badge=0&autoplay=1&html5=1" frameborder="0" allowfullscreen></iframe>');
       if (this.modal_arrows) {
@@ -220,8 +240,14 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
       }
     },
     showVimeoVideo: function(id) {
-      this.resize(500);
-      this.lightbox_body.html('<iframe width="500" height="281" src="' + id + '?autoplay=1" frameborder="0" allowfullscreen></iframe>');
+      var aspectRatio, height, width;
+
+      aspectRatio = 500 / 281;
+      width = this.$element.data('width') || 560;
+      width = this.checkDimensions(width);
+      height = width / aspectRatio;
+      this.resize(width);
+      this.lightbox_body.html('<iframe width="' + width + '" height="' + height + '" src="' + id + '?autoplay=1" frameborder="0" allowfullscreen></iframe>');
       if (this.modal_arrows) {
         return this.modal_arrows.css('display', 'none');
       }
@@ -233,19 +259,19 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
     preloadImage: function(src, onLoadShowImage) {
       var img,
         _this = this;
+
       img = new Image();
       if ((onLoadShowImage == null) || onLoadShowImage === true) {
         img.onload = function() {
-          var image, width;
-          width = _this.checkImageDimensions(img.width);
+          var image;
+
           image = $('<img />');
           image.attr('src', img.src);
-          image.css('max-width', '100%');
           _this.lightbox_body.html(image);
           if (_this.modal_arrows) {
             _this.modal_arrows.css('display', 'block');
           }
-          return _this.resize(width);
+          return _this.resize(img.width);
         };
         img.onerror = function() {
           return _this.error('Failed to load image: ' + src);
@@ -255,21 +281,25 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
       return img;
     },
     resize: function(width) {
-      var width_inc_padding;
-      width_inc_padding = width + this.padding.left + this.padding.right;
-      this.modal.find('.modal-content').css('width', width_inc_padding);
-      this.modal.find('.modal-dialog').css('width', width_inc_padding + 20);
+      var width_total;
+
+      width_total = width + this.border.left + this.padding.left + this.padding.right + this.border.right;
+      this.modal.find('.modal-dialog').css('width', 'auto').css('max-width', width_total);
+      if (this.options.type === 'youtube' || this.options.type === 'vimeo') {
+        this.modal.find('.modal-dialog').css('min-width', width_total);
+      }
       this.lightbox_container.find('a').css('padding-top', function() {
         return $(this).parent().height() / 2;
       });
       return this;
     },
-    checkImageDimensions: function(max_width) {
-      var w, width;
+    checkDimensions: function(width) {
+      var w, width_total;
+
+      width_total = width + this.border.left + this.padding.left + this.padding.right + this.border.right;
       w = $(window);
-      width = max_width;
-      if ((max_width + (this.padding.left + this.padding.right + 20)) > w.width()) {
-        width = w.width() - (this.padding.left + this.padding.right + 20);
+      if (width_total > w.width()) {
+        width = w.width() - width_total;
       }
       return width;
     },
@@ -281,6 +311,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
   $.fn.ekkoLightbox = function(options) {
     return this.each(function() {
       var $this;
+
       $this = $(this);
       options = $.extend({
         remote: $this.attr('data-remote') || $this.attr('href'),
