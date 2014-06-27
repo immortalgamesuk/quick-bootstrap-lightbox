@@ -32,6 +32,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
     this.modal_body = this.modal.find('.modal-body').first();
     this.lightbox_container = this.modal_body.find('.ekko-lightbox-container').first();
     this.lightbox_body = this.lightbox_container.find('> div:first-child').first();
+    this.showLoading();
     this.modal_arrows = null;
     this.border = {
       top: parseFloat(this.modal_dialog.css('border-top-width')) + parseFloat(this.modal_content.css('border-top-width')) + parseFloat(this.modal_body.css('border-top-width')),
@@ -141,6 +142,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
       }
     },
     navigate_left: function() {
+      this.showLoading();
       var src;
       if (this.gallery_items.length === 1) {
         return;
@@ -156,6 +158,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
       return this.detectRemoteType(src, this.$element.attr('data-type'));
     },
     navigate_right: function() {
+      this.showLoading();
       var next, src;
       if (this.gallery_items.length === 1) {
         return;
