@@ -151,6 +151,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
       }
     },
     navigate_left: function() {
+      this.showLoading();
       var src;
       this.showLoading();
       if (this.gallery_items.length === 1) {
@@ -167,6 +168,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
       return this.detectRemoteType(src, this.$element.attr('data-type'));
     },
     navigate_right: function() {
+      this.showLoading();
       var next, src;
       this.showLoading();
       if (this.gallery_items.length === 1) {
