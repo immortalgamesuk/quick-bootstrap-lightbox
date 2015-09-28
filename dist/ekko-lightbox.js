@@ -25,11 +25,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
     this.modal_id = this.options.modal_id ? this.options.modal_id : 'ekkoLightbox-' + Math.floor((Math.random() * 1000) + 1);
     header = '<div class="modal-header"' + (this.options.title || this.options.always_show_close ? '' : ' style="display:none"') + '><button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button><h4 class="modal-title">' + (this.options.title || "&nbsp;") + '</h4></div>';
     footer = '<div class="modal-footer"' + (this.options.footer ? '' : ' style="display:none"') + '>' + this.options.footer + '</div>';
-    var backdrop = 'true';
-    if (this.options.parentDocument !== window) {
-    	backdrop = 'false'
-    }
-    $(this.options.parentDocument.body).append('<div id="' + this.modal_id + '" data-backdrop="' + backdrop + '" class="ekko-lightbox modal fade" tabindex="-1"><div class="modal-dialog"><div class="modal-content">' + header + '<div class="modal-body"><div class="ekko-lightbox-container"><div></div></div></div>' + footer + '</div></div></div>');
+    $(this.options.parentDocument.body).append('<div id="' + this.modal_id + '" data-backdrop="' + this.options.backDrop + '" class="ekko-lightbox modal fade" tabindex="-1"><div class="modal-dialog"><div class="modal-content">' + header + '<div class="modal-body"><div class="ekko-lightbox-container"><div></div></div></div>' + footer + '</div></div></div>');
     this.modal = $('#' + this.modal_id, this.options.parentDocument);
     this.modal_dialog = this.modal.find('.modal-dialog').first();
     this.modal_content = this.modal.find('.modal-content').first();
@@ -394,6 +390,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
     always_show_close: true,
     loadingMessage: 'Loading...',
     parentDocument: document,
+    backDrop: 'true',
     onShow: function() {},
     onShown: function() {},
     onHide: function() {},
