@@ -58,18 +58,18 @@ module.exports = function (grunt) {
                 tasks: ['dist']
             }
         },
-		bump: {
-			options: {
-				files: ['bower.json', 'package.json'],
-				commit: true,
-				commitMessage: 'Release v%VERSION%',
-				commitFiles: ['bower.json'],
-				createTag: true,
-				tagName: 'v%VERSION%',
-				tagMessage: 'Version %VERSION%',
-				push: false
-			}
-		}
+        bump: {
+            options: {
+                files: ['bower.json', 'package.json'],
+                commit: true,
+                commitMessage: 'Release v%VERSION%',
+                commitFiles: ['bower.json'],
+                createTag: true,
+                tagName: 'v%VERSION%',
+                tagMessage: 'Version %VERSION%',
+                push: false
+            }
+        }
     });
 
     grunt.loadNpmTasks('grunt-banner');
@@ -77,7 +77,7 @@ module.exports = function (grunt) {
     grunt.loadNpmTasks('grunt-contrib-uglify');
     grunt.loadNpmTasks('grunt-contrib-watch');
     grunt.loadNpmTasks('grunt-recess');
-	grunt.loadNpmTasks('grunt-bump');
+    grunt.loadNpmTasks('grunt-bump');
 
     grunt.registerTask('dist', ['coffee', 'uglify', 'recess', 'usebanner']);
     grunt.registerTask('default', ['dist']);
