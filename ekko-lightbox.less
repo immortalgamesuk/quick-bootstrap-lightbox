@@ -61,4 +61,47 @@
   .modal-footer {
     text-align: left;
   }
+  
+  .preview-items {
+    padding-right: 0;
+    margin-left: -15px;
+    overflow: hidden;
+    overflow-x: auto;
+    height: 130px;
+  }
+  
+  .preview-item {
+    margin-top: 15px;
+    cursor: pointer;
+    padding-right: 0;
+    opacity: 0.4;
+  }
+  
+  .preview-item.active {
+    opacity: 1;
+  }
+  
+  .preview-item {
+    text-align: center;
+    .glyphicon {
+      position: relative;
+      font-size: 30px;
+      width: 100%;
+      padding-top: 28px;
+      padding-bottom: 30px;
+      color: #828282;
+      
+      .title {
+        position: absolute;
+        font-family: sans-serif;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        width: 100%;
+        bottom: 20px;
+        left: 0;
+      }
+    }
+  }
+  
 }

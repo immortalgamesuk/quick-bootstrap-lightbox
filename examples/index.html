@@ -82,6 +82,8 @@
 						<p>If you plan on having galleries, be sure to include the LESS / CSS files.</p>
                     </div>
 
+                    <div class="top-header">
+
                     <h2>Options</h2>
                     <p>Options are passed down to the modal object so you can also use any of the <a href="http://getbootstrap.com/javascript/#modals-usage">original modal options</a>.</p>
                     <p>Pass the options to the calling function as an object, or set defaults using <code>$.fn.ekkoLightbox.defaults</code> (excluding modal default options, notable: title, footer, remote)</p>
@@ -174,6 +176,14 @@
                                     <td>Don't show related videos when finished playing</td>
                                     <td><code>data-norelated</code></td>
                                 </tr>
+                                
+                                <tr>
+                                    <td>preview</td>
+                                    <td>boolean</td>
+                                    <td><code>false</code></td>
+                                    <td>Show image gallery items preview in a lightbox window</td>
+                                    <td></td>
+                                <tr>
                             </tbody>
                         </table>
                     </div>
@@ -202,6 +212,7 @@
                             </tr>
                             </tbody>
                         </table>
+
                     </div>
 
 					<h1 class="page-header">Themes</h1>
@@ -231,6 +242,7 @@
                         <li><a href="#hidden-elements">Example #15: Hidden elements</a></li>
                         <li><a href="#remote-content">Example #16: Remote content</a></li>
                         <li><a href="#navigateTo">Example #17: navigateTo</a></li>
+                        <li><a href="#lightbox-preview">Example #18: Gallery of Images with preview via <code>data-preview="true"</code></a></li>
                     </ul>
 
                     <h3 class="page-header" id="single-image">Example #1: Single Image</h3>
@@ -525,6 +537,40 @@
                             </div>
                         </div>
                     </div>
+                    
+                    <h3 class="page-header" id="lightbox-preview">Example #18: Gallery of Images with preview</h3>
+                    <p>Set <code>data-preview="true"</code> for each gallery item you would like to show in a preview section</p>
+                    <div class="row">
+                        <div class="col-md-offset-2 col-md-8">
+                            <div class="row">
+                                <a href="http://41.media.tumblr.com/f37ac708134914c471073e4c0b47328d/tumblr_mrn3dc10Wa1r1thfzo8_1280.jpg" data-toggle="lightbox" data-gallery="withpreview" data-preview="true" data-title="People walking down stairs" class="col-sm-4">
+                                    <img src="//41.media.tumblr.com/f37ac708134914c471073e4c0b47328d/tumblr_mrn3dc10Wa1r1thfzo8_1280.jpg" class="img-responsive">
+                                </a>
+                                <a href="http://41.media.tumblr.com/838b44224e39c30cd43490deb11b919d/tumblr_mrn3dc10Wa1r1thfzo1_1280.jpg" data-toggle="lightbox" data-gallery="withpreview" data-preview="true" data-title="Man getting wet" class="col-sm-4">
+                                    <img src="//41.media.tumblr.com/838b44224e39c30cd43490deb11b919d/tumblr_mrn3dc10Wa1r1thfzo1_1280.jpg" class="img-responsive">
+                                </a>
+                                <a href="http://41.media.tumblr.com/e06a3513b0b36843f54bee99aeac689a/tumblr_mrn3dc10Wa1r1thfzo2_1280.jpg" data-toggle="lightbox" data-gallery="withpreview" data-preview="true" data-title="Someone lost their dress" class="col-sm-4">
+                                    <img src="//41.media.tumblr.com/e06a3513b0b36843f54bee99aeac689a/tumblr_mrn3dc10Wa1r1thfzo2_1280.jpg" class="img-responsive">
+                                </a>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-offset-1 col-md-10">
+                                    <div class="row">
+                                        <a href="http://www.youtube.com/watch?v=k6mFF3VmVAs" data-toggle="lightbox" data-gallery="withpreview" data-preview="true"  class="col-sm-4">
+                                            <img src="//i1.ytimg.com/vi/yP11r5n5RNg/mqdefault.jpg" class="img-responsive">
+                                        </a>
+                                        <a href="http://youtu.be/iQ4D273C7Ac" data-toggle="lightbox" data-gallery="withpreview" data-preview="true" class="col-sm-4">
+                                            <img src="//i1.ytimg.com/vi/iQ4D273C7Ac/mqdefault.jpg" class="img-responsive">
+                                        </a>
+                                        <a href="//www.youtube.com/embed/b0jqPvpn3sY" data-toggle="lightbox" data-gallery="withpreview" data-preview="true" class="col-sm-4">
+                                            <img src="//i1.ytimg.com/vi/b0jqPvpn3sY/mqdefault.jpg" class="img-responsive">
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
 
                 </div>
             </div>
