@@ -325,8 +325,11 @@ EkkoLightbox.prototype = {
 
 	resize : ( width ) ->
 		#resize the dialog based on the width given, and adjust the directional arrow padding
-		width_total = width + @border.left + @padding.left + @padding.right + @border.right
-		@modal_dialog.css('width', 'auto') .css('max-width', width_total);
+		if @$element.data('max-width')?
+			max_width = @$element.data('max-width') + @border.left + @padding.left + @padding.right + @border.right
+		else
+			max_width = width + @border.left + @padding.left + @padding.right + @border.right
+		@modal_dialog.css('width', 'auto') .css('max-width', max_width);
 
 		@lightbox_container.find('a').css 'line-height', ->
 			$(@).parent().height() + 'px'

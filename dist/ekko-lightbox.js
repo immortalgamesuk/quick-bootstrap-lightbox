@@ -377,9 +377,13 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
       return this.resize(factor * width);
     },
     resize: function(width) {
-      var width_total;
-      width_total = width + this.border.left + this.padding.left + this.padding.right + this.border.right;
-      this.modal_dialog.css('width', 'auto').css('max-width', width_total);
+      var max_width;
+      if (this.$element.data('max-width') != null) {
+        max_width = this.$element.data('max-width') + this.border.left + this.padding.left + this.padding.right + this.border.right;
+      } else {
+        max_width = width + this.border.left + this.padding.left + this.padding.right + this.border.right;
+      }
+      this.modal_dialog.css('width', 'auto').css('max-width', max_width);
       this.lightbox_container.find('a').css('line-height', function() {
         return $(this).parent().height() + 'px';
       });
