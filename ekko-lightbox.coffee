@@ -290,7 +290,7 @@ EkkoLightbox.prototype = {
 				@lightbox_body.html image
 				@modal_arrows.css 'display', 'block' if @modal_arrows
 				image.load =>
-					if @options.scale_height
+					if @$element.data('max-height')? or @options.scale_height
 						@scaleHeight img.height, img.width
 					else
 						@resize img.width
@@ -317,7 +317,11 @@ EkkoLightbox.prototype = {
 		#calculated each time as resizing the window can cause them to change due to Bootstraps fluid margins
 		margins = parseFloat(@modal_dialog.css('margin-top')) + parseFloat(@modal_dialog.css('margin-bottom'))
 
-		max_height = $(window).height() - border_padding - margins - header_height - footer_height
+		if @$element.data('max-height')?
+			max_height = @$element.data('max-height')
+		else
+			max_height = $(window).height() - border_padding - margins - header_height - footer_height
+
 		factor = Math.min max_height / height, 1
 
 		@modal_dialog.css('height', 'auto').css('max-height', max_height);

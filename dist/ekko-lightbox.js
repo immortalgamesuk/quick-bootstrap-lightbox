@@ -341,7 +341,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
               _this.modal_arrows.css('display', 'block');
             }
             return image.load(function() {
-              if (_this.options.scale_height) {
+              if ((_this.$element.data('max-height') != null) || _this.options.scale_height) {
                 _this.scaleHeight(img.height, img.width);
               } else {
                 _this.resize(img.width);
@@ -371,7 +371,11 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
       }
       border_padding = this.border.top + this.border.bottom + this.padding.top + this.padding.bottom;
       margins = parseFloat(this.modal_dialog.css('margin-top')) + parseFloat(this.modal_dialog.css('margin-bottom'));
-      max_height = $(window).height() - border_padding - margins - header_height - footer_height;
+      if (this.$element.data('max-height') != null) {
+        max_height = this.$element.data('max-height');
+      } else {
+        max_height = $(window).height() - border_padding - margins - header_height - footer_height;
+      }
       factor = Math.min(max_height / height, 1);
       this.modal_dialog.css('height', 'auto').css('max-height', max_height);
       return this.resize(factor * width);
