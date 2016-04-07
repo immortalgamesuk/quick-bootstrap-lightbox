@@ -251,7 +251,12 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
       return this;
     },
     showYoutubeVideo: function(id) {
-      var height, rel, width;
+      var controls, height, rel, width;
+      if ((this.$element.attr('data-controls') != null) || this.options.controls) {
+        controls = "&controls=0";
+      } else {
+        controls = "";
+      }
       if ((this.$element.attr('data-norelated') != null) || this.options.no_related) {
         rel = "&rel=0";
       } else {
@@ -259,7 +264,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
       }
       width = this.checkDimensions(this.$element.data('width') || 560);
       height = width / (560 / 315);
-      return this.showVideoIframe('//www.youtube.com/embed/' + id + '?badge=0&autoplay=1&html5=1' + rel, width, height);
+      return this.showVideoIframe('//www.youtube.com/embed/' + id + '?badge=0&autoplay=1&html5=1' + rel + controls, width, height);
     },
     showVimeoVideo: function(id) {
       var height, width;
