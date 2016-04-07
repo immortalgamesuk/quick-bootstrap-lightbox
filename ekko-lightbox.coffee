@@ -224,10 +224,11 @@ EkkoLightbox.prototype = {
 		@
 
 	showYoutubeVideo : (id) ->
-		if @$element.attr('data-norelated')? || @options.no_related then rel="&rel=0" else rel=""
-		width = @checkDimensions( @$element.data('width') || 560 )
-		height = width / ( 560/315 ) # aspect ratio
-		@showVideoIframe('//www.youtube.com/embed/' + id + '?badge=0&autoplay=1&html5=1' + rel, width, height)
+    if @$element.attr('data-controls')? || @options.controls then controls="&controls=0" else controls=""
+    if @$element.attr('data-norelated')? || @options.no_related then rel="&rel=0" else rel=""
+    width = @checkDimensions( @$element.data('width') || 560 )
+    height = width / ( 560/315 ) # aspect ratio
+    @showVideoIframe('//www.youtube.com/embed/' + id + '?badge=0&autoplay=1&html5=1' + rel + controls, width, height)
 
 	showVimeoVideo : (id) ->
 		width = @checkDimensions( @$element.data('width') || 560 )
