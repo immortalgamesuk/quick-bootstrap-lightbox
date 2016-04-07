@@ -231,9 +231,9 @@ EkkoLightbox.prototype = {
     @showVideoIframe('//www.youtube.com/embed/' + id + '?badge=0&autoplay=1&html5=1' + rel + controls, width, height)
 
 	showVimeoVideo : (id) ->
-		width = @checkDimensions( @$element.data('width') || 560 )
-		height = width / ( 500/281 ) # aspect ratio
-		@showVideoIframe(id + '?autoplay=1', width, height)
+    width = @checkDimensions( @$element.data('width') || 560 )
+    height = width / ( 500/281 ) # aspect ratio
+    @showVideoIframe(id + '?autoplay=1', width, height)
 
 	showInstagramVideo : (id) ->
 		# instagram load their content into iframe's so this can be put straight into the element
