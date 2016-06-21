@@ -17,7 +17,8 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
     this.options = $.extend({
       title: null,
       footer: null,
-      remote: null
+      remote: null,
+      errors: null
     }, $.fn.ekkoLightbox.defaults, options || {});
     this.$element = $(element);
     content = '';
@@ -68,7 +69,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
     modal_shown: function() {
       var video_id;
       if (!this.options.remote) {
-        return this.error('No remote target given');
+        return this.error(this.options.errors.no_target);
       } else {
         this.gallery = this.$element.data('gallery');
         if (this.gallery) {
@@ -110,7 +111,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
           } else if (this.options.type === 'video') {
             return this.showVideoIframe(this.options.remote);
           } else {
-            return this.error("Could not detect remote target type. Force the type using data-type=\"image|youtube|vimeo|instagram|url|video\"");
+            return this.error(this.options.errors.detect);
           }
         } else {
           return this.detectRemoteType(this.options.remote);
@@ -352,7 +353,7 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
         })(this);
         img.onerror = (function(_this) {
           return function() {
-            return _this.error('Failed to load image: ' + src);
+            return _this.error(_this.options.errors.fail_load + src);
           };
         })(this);
       }
@@ -429,6 +430,11 @@ License: https://github.com/ashleydw/lightbox/blob/master/LICENSE
     no_related: false,
     scale_height: true,
     loadingMessage: 'Loading...',
+    errors: {
+      detect: "Could not detect remote target type. Force the type using data-type=\"image|youtube|vimeo|instagram|url|video\"",
+      fail_load: 'Failed to load image: ',
+      no_target: 'No remote target given'
+    },
     onShow: function() {},
     onShown: function() {},
     onHide: function() {},
