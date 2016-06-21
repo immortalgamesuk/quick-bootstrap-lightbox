@@ -1,6 +1,6 @@
 {
-    "name": "ekko-lightbox",
-    "version": "4.0.2",
+    "name": "ekko-lightbox-sg",
+    "version": "4.0.4",
     "main": "./dist/ekko-lightbox.min.js",
     "ignore": [
         "**/.*",
@@ -21,9 +21,10 @@
         "grunt-contrib-watch": "~0.5.1",
         "grunt-recess": "~0.3.3"
     },
-    "homepage": "https://github.com/ashleydw/lightbox",
+    "homepage": "https://github.com/seangreen/lightbox",
     "authors": [
-        "ashleydw <hello@ashleyd.ws>"
+        "ashleydw <hello@ashleyd.ws>",
+        "Sean <sean@studio19.at>"
     ],
     "description": "A lightbox gallery plugin for Bootstrap 3 based on the modal plugin",
     "keywords": [
