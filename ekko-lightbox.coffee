@@ -289,7 +289,7 @@ EkkoLightbox.prototype = {
 				image.addClass('img-responsive')
 				@lightbox_body.html image
 				@modal_arrows.css 'display', 'block' if @modal_arrows
-				image.load =>
+				image.on 'load', =>
 					if @options.scale_height
 						@scaleHeight img.height, img.width
 					else
